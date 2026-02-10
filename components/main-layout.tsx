@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Moon, Sun, LogOut, Menu, X } from "lucide-react"
 import { useTheme } from "next-themes"
 import { toast } from "sonner"
+import Image from "next/image"
 
 interface MainLayoutProps {
   user: {
@@ -76,10 +77,12 @@ export function MainLayout({ user, onSignOut }: MainLayoutProps) {
                 <div className="space-y-3">
                   <div className="flex items-center gap-3">
                     {user.image ? (
-                      <img
+                      <Image
                         src={user.image}
                         alt={user.name || "User"}
-                        className="h-10 w-10 rounded-full"
+                        width={40}
+                        height={40}
+                        className="rounded-full"
                       />
                     ) : (
                       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-zinc-300 dark:bg-zinc-700">
@@ -121,10 +124,12 @@ export function MainLayout({ user, onSignOut }: MainLayoutProps) {
               ) : (
                 <div className="space-y-3">
                   {user.image ? (
-                    <img
+                    <Image
                       src={user.image}
                       alt={user.name || "User"}
-                      className="mx-auto h-8 w-8 rounded-full"
+                      width={32}
+                      height={32}
+                      className="mx-auto rounded-full"
                     />
                   ) : (
                     <div className="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-zinc-300 dark:bg-zinc-700 text-xs">
